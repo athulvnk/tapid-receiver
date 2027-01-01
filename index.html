@@ -323,6 +323,52 @@ body{min-height:100svh}
  .card-wrap:before,.card-wrap:after,.face:after,.swipe-arrow{animation:none!important}
 }
 
+
+/* V6.4 — scroll-first mobile layout */
+.receiver-shell{
+  min-height:100svh;min-height:100dvh;
+  padding-top:calc(env(safe-area-inset-top,0px) + 14px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 26px);
+  overflow:visible;
+}
+.receiver-intro{margin-top:clamp(18px,3.2vh,30px)}
+.card-wrap{margin-top:clamp(18px,3.2vh,28px);touch-action:pan-y pinch-zoom}
+.card{min-height:0}
+.face{min-height:clamp(350px,49svh,420px)}
+.back{min-height:clamp(430px,56svh,490px);padding-bottom:72px}
+.name{margin-top:clamp(36px,6vh,55px)}
+.details{margin-top:clamp(20px,3vh,28px);padding-bottom:44px}
+.back-title{margin-top:clamp(20px,3vh,28px);font-size:clamp(29px,7.5vw,36px)}
+.about{font-size:13px;line-height:1.55}
+.back-grid{margin-top:16px}
+.back-item{padding:9px 0 10px}
+.back-item div{font-size:13px;margin-top:5px}
+.swipe-note{bottom:13px;padding-top:9px}
+.actions{margin-top:12px}
+.action{min-height:52px;padding:13px 10px}
+.footer{padding-top:16px}
+@media(max-width:390px){
+ .receiver-intro{margin-top:16px}
+ .card-wrap{margin-top:17px}
+ .face{min-height:340px;padding:22px}
+ .back{min-height:420px;padding-bottom:68px}
+ .name{margin-top:35px}
+ .details{margin-top:20px}
+ .back-grid{margin-top:13px}
+ .back-item{padding:8px 0 9px}
+ .swipe-note{bottom:12px;font-size:7px}
+ .actions{margin-top:10px}
+ .action{min-height:50px}
+}
+@media(max-height:740px){
+ .receiver-intro{margin-top:14px}
+ .card-wrap{margin-top:15px}
+ .face{min-height:330px}
+ .back{min-height:400px}
+ .name{margin-top:32px}
+ .actions{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
@@ -411,9 +457,23 @@ function flip(){
  $("toast").textContent=flipped?"Exploring the back of the card.":"Back to the identity card.";
 }
 function begin(e){if(e.target.closest("button,a"))return;const pt=e.touches?e.touches[0]:e;startX=lastX=pt.clientX;startY=lastY=pt.clientY;tracking=true;gestureAxis=""}
-function move(e){if(!tracking)return;const pt=e.touches?e.touches[0]:e;lastX=pt.clientX;lastY=pt.clientY;const dx=lastX-startX,dy=lastY-startY;if(!gestureAxis&&Math.max(Math.abs(dx),Math.abs(dy))>9)gestureAxis=Math.abs(dx)>Math.abs(dy)?"x":"y";if(gestureAxis==="y"&&e.cancelable)e.preventDefault()}
-function end(){if(!tracking)return;tracking=false;const dx=lastX-startX,dy=lastY-startY;if(gestureAxis==="x"&&Math.abs(dx)>38)flip();else if(gestureAxis==="y"&&Math.abs(dy)>42)flip()}
-wrap.addEventListener("touchstart",begin,{passive:true});wrap.addEventListener("touchmove",move,{passive:false});wrap.addEventListener("touchend",end,{passive:true});wrap.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")begin(e)});wrap.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()});
+function move(e){
+ if(!tracking)return;
+ const pt=e.touches?e.touches[0]:e;
+ lastX=pt.clientX;lastY=pt.clientY;
+ const dx=lastX-startX,dy=lastY-startY;
+ if(!gestureAxis&&Math.max(Math.abs(dx),Math.abs(dy))>10)
+   gestureAxis=Math.abs(dx)>Math.abs(dy)?"x":"y";
+ // Vertical gestures are reserved for normal page scrolling.
+ // Only a deliberate horizontal swipe flips the identity card.
+}
+function end(){
+ if(!tracking)return;
+ tracking=false;
+ const dx=lastX-startX;
+ if(gestureAxis==="x"&&Math.abs(dx)>45)flip();
+}
+wrap.addEventListener("touchstart",begin,{passive:true});wrap.addEventListener("touchmove",move,{passive:true});wrap.addEventListener("touchend",end,{passive:true});wrap.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")begin(e)});wrap.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()});
 card.addEventListener("click",e=>{if(e.target.closest("a"))return;flip()});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
 $("flipBtn").addEventListener("click",()=>{
