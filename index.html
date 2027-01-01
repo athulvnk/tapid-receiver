@@ -1,229 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TapID</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>TapID · Digital Identity</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #080c15;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-}
-
-.brand {
-    color: #398cff;
-    font-size: 34px;
-    font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.card {
-    width: 100%;
-    max-width: 420px;
-    padding: 32px;
-    border-radius: 26px;
-    background: linear-gradient(145deg, #19243a, #101522);
-    border: 1px solid #33425e;
-    box-shadow: 0 20px 60px #0008;
-    animation: entrance 0.7s ease-out;
-}
-
-@keyframes entrance {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.label {
-    color: #66aaff;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 28px;
-}
-
-.avatar {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: #243e64;
-    color: #8bbaff;
-    display: grid;
-    place-items: center;
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: 32px;
-    margin: 0 0 10px;
-    overflow-wrap: anywhere;
-}
-
-.role {
-    color: #7eafff;
-    margin-bottom: 8px;
-}
-
-.company {
-    color: #aab5ca;
-}
-
-.details {
-    border-top: 1px solid #33405a;
-    margin-top: 28px;
-    padding-top: 22px;
-}
-
-.detail {
-    margin: 12px 0;
-    overflow-wrap: anywhere;
-    color: #e0e7f5;
-}
-
-.actions {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-    max-width: 420px;
-    margin-top: 20px;
-}
-
-button {
-    flex: 1;
-    border: none;
-    border-radius: 14px;
-    padding: 17px;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#ok {
-    background: #202a3b;
-}
-
-#save {
-    background: #3889f8;
-}
-
-#message {
-    color: #aab5ca;
-    font-size: 14px;
-    text-align: center;
-}
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=DM+Serif+Display&family=Italiana&family=Lora:wght@400;500;600&family=Marcellus&family=Playfair+Display:wght@400;500;600&family=Prata&family=Libre+Baskerville:wght@400;700&display=swap');
+:root{--accent:#aeb8ff;--accent-soft:rgba(174,184,255,.15);--bg:#08090b;--panel:#111316;--muted:#92969d;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#f6f7f8;font-family:var(--font)}
+body{min-height:100svh;display:flex;justify-content:center;overflow-x:hidden}
+button,a{font:inherit}
+.shell{width:min(100%,520px);min-height:100svh;padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#17191d 0%,#0b0c0e 48%,#08090b 100%)}
+.topline{display:flex;align-items:center;justify-content:space-between;color:#8d9299;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.brand{font-size:27px;font-weight:700;letter-spacing:-.055em;margin-top:31px}
+.brand span{color:var(--accent)}
+.eyebrow{margin-top:34px;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.19em}
+.headline{font-size:clamp(25px,7vw,34px);line-height:1.1;letter-spacing:-.045em;font-weight:550;margin:10px 0 0}
+.subhead{color:#92969d;font-size:13px;margin-top:9px}
+.stage{position:relative;margin:25px auto 18px;width:100%;height:108px;display:grid;place-items:center}
+.orbit{position:absolute;width:96px;height:96px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:50%;animation:orbit 9s linear infinite}
+.orbit:before{content:"";position:absolute;inset:11px;border:1px dashed color-mix(in srgb,var(--accent) 42%,transparent);border-radius:50%}
+.orbit:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--accent);top:10px;left:18px;box-shadow:0 0 13px var(--accent)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.pulse{position:absolute;width:72px;height:72px;border:1px solid var(--accent);border-radius:50%;animation:pulse 2.8s ease-out infinite;opacity:0}
+.pulse:nth-child(2){animation-delay:.9s}.pulse:nth-child(3){animation-delay:1.8s}
+@keyframes pulse{0%{transform:scale(.65);opacity:.35}100%{transform:scale(2.2);opacity:0}}
+.core{z-index:1;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#111316;border:1px solid color-mix(in srgb,var(--accent) 65%,#34363a);color:var(--accent);box-shadow:0 0 42px color-mix(in srgb,var(--accent) 20%,transparent);font-size:21px}
+.status{text-align:center;font-size:23px;font-weight:550;letter-spacing:-.04em}
+.hint{text-align:center;color:#858a91;font-size:12px;margin-top:7px;min-height:18px}
+.card-wrap{perspective:1400px;width:100%;margin-top:22px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{width:100%;min-height:340px;position:relative;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.2,.75,.2,1);border-radius:25px;cursor:grab;outline:none}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;min-height:340px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:25px;padding:24px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 40%,#36383c);background:linear-gradient(135deg,#252832 0%,#17191f 52%,#111318 100%);box-shadow:0 22px 60px #0008,inset 0 1px #ffffff14}
+.face:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff0b;border-radius:50%;right:-130px;top:-110px;box-shadow:0 0 0 34px #ffffff04,0 0 0 68px #ffffff03;pointer-events:none}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,#20232b,#111318 78%)}
+.brandline{font-size:11px;font-weight:700;letter-spacing:.12em;color:#f4f5f7;text-transform:uppercase}
+.brandline span{color:var(--accent)}
+.face-tag{font-size:9px;letter-spacing:.16em;color:#9da1a8;margin-top:5px}
+.avatar{position:absolute;right:23px;top:22px;width:52px;height:52px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 75%,white);display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:600;overflow:hidden;background:#ffffff08}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font-size:31px;line-height:1.08;margin-top:33px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.role{font-size:15px;color:var(--accent);margin-top:9px}
+.company{font-size:13px;color:#a8abb1;margin-top:6px;overflow-wrap:anywhere}
+.details{display:grid;gap:10px;margin-top:22px}
+.detail{font-size:13px;line-height:1.35;overflow-wrap:anywhere;color:#e6e7e9}
+.detail a{color:inherit;text-decoration:none;border-bottom:1px solid #ffffff24}
+.back-title{font-size:24px;letter-spacing:-.035em;margin:24px 0 8px}
+.about{font-size:13px;line-height:1.55;color:#b9bdc3;white-space:pre-wrap;overflow-wrap:anywhere}
+.back-grid{display:grid;gap:13px;margin-top:20px}
+.back-item small{display:block;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:5px}
+.back-item div{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.swipe-note{position:absolute;bottom:19px;left:24px;right:24px;text-align:center;color:#858a91;font-size:9px;letter-spacing:.12em}
+.actions{display:flex;gap:10px;margin-top:20px}
+.action{flex:1;border-radius:30px;border:1px solid #34373c;background:#15171a;color:#f4f5f6;padding:15px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.action.primary{background:var(--accent);color:#0b0c10;border-color:transparent;box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 18%,transparent)}
+.action:active{transform:scale(.985)}
+.footer{margin-top:auto;padding-top:23px;text-align:center;color:#686d74;font-size:10px;letter-spacing:.04em}
+.toast{min-height:18px;text-align:center;color:var(--accent);font-size:11px;margin-top:9px}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes prism{0%{opacity:0;transform:rotateY(-32deg) translateX(-18px)}65%{opacity:1;transform:rotateY(5deg)}100%{transform:none}}
+@keyframes orbitReveal{from{opacity:0;transform:translateX(-35px) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes eclipse{0%{opacity:0;filter:brightness(.2);transform:scale(.97)}65%{opacity:1;filter:brightness(1.45)}100%{filter:brightness(1);transform:none}}
+@keyframes focus{from{opacity:0;filter:blur(9px);transform:scale(1.04)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes aurora{0%{opacity:0;transform:translateY(20px);filter:hue-rotate(0)}55%{opacity:1;filter:hue-rotate(25deg)}100%{transform:none;filter:none}}
+@keyframes vault{0%{opacity:0;transform:perspective(900px) rotateX(16deg) scale(.94)}100%{opacity:1;transform:none}}
+.card.reveal{animation:rise .9s cubic-bezier(.2,.75,.2,1) both}
+.card.reveal[data-animation="Prism"]{animation-name:prism}
+.card.reveal[data-animation="Orbit"]{animation-name:orbitReveal}
+.card.reveal[data-animation="Eclipse"]{animation-name:eclipse}
+.card.reveal[data-animation="Focus"]{animation-name:focus}
+.card.reveal[data-animation="Aurora"]{animation-name:aurora}
+.card.reveal[data-animation="Vault"]{animation-name:vault}
+@media(min-height:850px){.card,.face{min-height:365px}.name{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<div class="brand">TapID.</div>
-
-<div class="card">
-    <div class="label">DIGITAL IDENTITY</div>
-
-    <div class="avatar" id="avatar">A</div>
-
-    <h1 id="name"></h1>
-    <div class="role" id="occupation"></div>
-    <div class="company" id="company"></div>
-
-    <div class="details" id="details"></div>
-</div>
-
-<div class="actions">
-    <button id="ok">OK</button>
-    <button id="save">Save Contact</button>
-</div>
-
-<p id="message"></p>
-
+<main class="shell" id="app">
+  <div class="topline"><span>PRIVATE DIGITAL IDENTITY</span><span>RECEIVED VIA NFC</span></div>
+  <div class="brand">TapID<span>.</span></div>
+  <div class="eyebrow">A NEW CONNECTION</div>
+  <h1 class="headline" id="headline">A little closer.</h1>
+  <div class="subhead" id="subhead">Your shared identity is ready to explore.</div>
+  <div class="stage" aria-hidden="true"><div class="orbit"></div><div class="pulse"></div><div class="pulse"></div><div class="core" id="core">T</div></div>
+  <div class="status" id="status">Identity received.</div>
+  <div class="hint" id="hint">Swipe the card to explore both sides.</div>
+  <div class="card-wrap" id="cardWrap">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Digital identity card. Swipe or press Enter to flip." data-animation="Default">
+      <section class="face front" id="front">
+        <div class="brandline">TapID<span>.</span> &nbsp; DIGITAL IDENTITY</div>
+        <div class="face-tag">PERSONAL CONTACT CARD</div>
+        <div class="avatar" id="avatar">A</div>
+        <div class="name" id="name">Your name</div>
+        <div class="role" id="occupation"></div>
+        <div class="company" id="company"></div>
+        <div class="details" id="frontDetails"></div>
+        <div class="swipe-note">SWIPE · FRONT / BACK</div>
+      </section>
+      <section class="face back" id="back">
+        <div class="brandline">TapID<span>.</span> &nbsp; IDENTITY DETAILS</div>
+        <h2 class="back-title">Beyond the introduction.</h2>
+        <div class="about" id="about"></div>
+        <div class="back-grid" id="backDetails"></div>
+        <div class="swipe-note">SWIPE TO RETURN · FRONT / BACK</div>
+      </section>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="action" id="flipBtn" type="button">Explore back</button>
+    <button class="action primary" id="saveBtn" type="button">Save contact</button>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="footer">A considered introduction. Powered by TapID.</div>
+</main>
 <script>
-const params = new URLSearchParams(window.location.search);
-
-const profile = {
-    name: params.get("name") || "Alex Morgan",
-    occupation: params.get("occupation") || "Product Designer",
-    company: params.get("company") || "Creative Studio",
-    phone: params.get("phone") || "+15551234567",
-    email: params.get("email") || "alex@example.com",
-    website: params.get("website") || "https://www.example.com"
-};
-
-document.getElementById("name").textContent = profile.name;
-document.getElementById("avatar").textContent =
-    profile.name.charAt(0).toUpperCase();
-
-document.getElementById("occupation").textContent =
-    profile.occupation;
-
-document.getElementById("company").textContent =
-    profile.company;
-
-const details = document.getElementById("details");
-
-[profile.phone, profile.email, profile.website].forEach(value => {
-    if (!value) return;
-
-    const item = document.createElement("div");
-    item.className = "detail";
-    item.textContent = value;
-    details.appendChild(item);
+(()=>{
+"use strict";
+const p=new URLSearchParams(location.search);
+const get=k=>(p.get(k)||"").trim();
+const data={name:get("name"),occupation:get("occupation"),company:get("company"),phone:get("phone"),email:get("email"),website:get("website"),description:get("description"),address:get("address"),instagram:get("instagram"),linkedin:get("linkedin"),x_account:get("x_account")};
+const font=get("tapid_font")||"Modern",design=get("tapid_design")||"Classic",style=(get("tapid_style")||"midnight").toLowerCase(),animation=get("tapid_animation")||"Default";
+const $=id=>document.getElementById(id);
+const accentByStyle={midnight:"#aeb8ff",emerald:"#70d9b1",rose:"#f09abb",gold:"#e7c47c"};
+const accent=accentByStyle[style]||accentByStyle.midnight;
+document.documentElement.style.setProperty("--accent",accent);
+const fontMap={"Modern":"Inter,system-ui,sans-serif","Bodoni Moda":"'Bodoni Moda',serif","Cormorant Garamond":"'Cormorant Garamond',serif","Playfair Display":"'Playfair Display',serif","Cinzel":"'Cinzel',serif","Prata":"'Prata',serif","DM Serif Display":"'DM Serif Display',serif","Marcellus":"'Marcellus',serif","Lora":"'Lora',serif","Italiana":"'Italiana',serif","Libre Baskerville":"'Libre Baskerville',serif","Allura":"'Alex Brush',cursive","Alex Brush":"'Alex Brush',cursive","Great Vibes":"'Alex Brush',cursive"};
+document.documentElement.style.setProperty("--font",fontMap[font]||fontMap.Modern);
+const name=data.name||"TapID user";
+$("name").textContent=name;
+$("occupation").textContent=data.occupation;
+$("company").textContent=data.company;
+const initials=name.split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join("").toUpperCase()||"T";
+$("avatar").textContent=initials;
+$("about").textContent=data.description;
+function addDetail(parent,label,value,href){
+ if(!value)return;
+ const el=document.createElement("div");el.className="detail";
+ if(href){const a=document.createElement("a");a.href=href;a.textContent=value;a.target="_blank";a.rel="noopener noreferrer";el.append(a)}else el.textContent=value;
+ parent.append(el);
+}
+addDetail($("frontDetails"),"PHONE",data.phone,data.phone?"tel:"+data.phone:"");
+addDetail($("frontDetails"),"EMAIL",data.email,data.email?"mailto:"+data.email:"");
+addDetail($("frontDetails"),"WEBSITE",data.website,data.website?(data.website.match(/^https?:\/\//i)?data.website:"https://"+data.website):"");
+function socialUrl(key,value){if(!value)return"";if(/^https?:\/\//i.test(value))return value;const v=value.replace(/^@/,"");if(key==="instagram")return"https://instagram.com/"+v;if(key==="linkedin")return"https://www.linkedin.com/in/"+v;if(key==="x_account")return"https://x.com/"+v;return""}
+[["ADDRESS","address"],["INSTAGRAM","instagram"],["LINKEDIN","linkedin"],["X","x_account"]].forEach(([label,key])=>{
+ if(!data[key])return;
+ const wrap=document.createElement("div");wrap.className="back-item";
+ const small=document.createElement("small");small.textContent=label;
+ const val=document.createElement("div");const href=socialUrl(key,data[key]);
+ if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=data[key];a.style.color="inherit";a.style.textDecoration="none";val.append(a)}else val.textContent=data[key];
+ wrap.append(small,val);$("backDetails").append(wrap);
 });
-
-document.getElementById("ok").onclick = () => {
-    document.getElementById("message").textContent =
-        "Contact viewed successfully.";
-};
-
-document.getElementById("save").onclick = () => {
-    const vcard = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "FN:" + profile.name,
-        "TEL:" + profile.phone,
-        "EMAIL:" + profile.email,
-        "TITLE:" + profile.occupation,
-        "ORG:" + profile.company,
-        "URL:" + profile.website,
-        "END:VCARD"
-    ].join("\r\n");
-
-    const blob = new Blob(
-        [vcard],
-        {type: "text/vcard;charset=utf-8"}
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "TapID-Contact.vcf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+if(!data.description)$("about").textContent="A digital identity, shared in one simple tap.";
+$("card").dataset.animation=animation;
+const card=$("card"),wrap=$("cardWrap");let flipped=false,startX=0,startY=0,lastX=0,lastY=0,tracking=false,gestureAxis="";
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped);$("flipBtn").textContent=flipped?"Back to front":"Explore back";$("hint").textContent=flipped?"Swipe to return to the front.":"Swipe the card to explore both sides."}
+function begin(e){if(e.target.closest("button,a"))return;const pt=e.touches?e.touches[0]:e;startX=lastX=pt.clientX;startY=lastY=pt.clientY;tracking=true;gestureAxis=""}
+function move(e){if(!tracking)return;const pt=e.touches?e.touches[0]:e;lastX=pt.clientX;lastY=pt.clientY;const dx=lastX-startX,dy=lastY-startY;if(!gestureAxis&&Math.max(Math.abs(dx),Math.abs(dy))>9)gestureAxis=Math.abs(dx)>Math.abs(dy)?"x":"y";if(gestureAxis==="y"&&e.cancelable)e.preventDefault()}
+function end(){if(!tracking)return;tracking=false;const dx=lastX-startX,dy=lastY-startY;if(gestureAxis==="x"&&Math.abs(dx)>38)flip();else if(gestureAxis==="y"&&Math.abs(dy)>42)flip()}
+wrap.addEventListener("touchstart",begin,{passive:true});wrap.addEventListener("touchmove",move,{passive:false});wrap.addEventListener("touchend",end,{passive:true});wrap.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")begin(e)});wrap.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()});
+card.addEventListener("click",e=>{if(e.target.closest("a"))return;flip()});
+card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+$("flipBtn").addEventListener("click",flip);
+$("saveBtn").addEventListener("click",()=>{
+ const esc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+ const lines=["BEGIN:VCARD","VERSION:3.0","FN:"+esc(data.name),"N:"+esc(data.name)];
+ if(data.phone)lines.push("TEL;TYPE=CELL:"+esc(data.phone));
+ if(data.email)lines.push("EMAIL;TYPE=INTERNET:"+esc(data.email));
+ if(data.occupation)lines.push("TITLE:"+esc(data.occupation));
+ if(data.company)lines.push("ORG:"+esc(data.company));
+ if(data.website)lines.push("URL:"+esc(data.website));
+ if(data.address)lines.push("ADR;TYPE=WORK:;;"+esc(data.address)+";;;;");
+ const note=[data.description,data.instagram?"Instagram: "+data.instagram:"",data.linkedin?"LinkedIn: "+data.linkedin:"",data.x_account?"X: "+data.x_account:""].filter(Boolean).join("\\n");
+ if(note)lines.push("NOTE:"+esc(note));
+ lines.push("END:VCARD");
+ const blob=new Blob([lines.join("\r\n")+"\r\n"],{type:"text/vcard;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(data.name||"TapID-contact").replace(/[^a-z0-9_-]+/gi,"_")+".vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+ $("toast").textContent="Contact card downloaded. Open the .vcf file to add it to Contacts.";
+});
+const head=get("name")?"A little closer.":"Your identity, connected.";
+$("headline").textContent=head;
+$("status").textContent=get("name")?"Identity received.":"TapID receiver preview";
+$("subhead").textContent=get("name")?"Explore the card and save the contact.":"This link has no profile details yet.";
+// Subtle entry animation, selected motion is applied to the card.
+requestAnimationFrame(()=>{card.classList.add("reveal");setTimeout(()=>card.classList.remove("reveal"),1100)});
+if(design.toLowerCase()==="glass"){document.querySelectorAll(".face").forEach(f=>{f.style.background="linear-gradient(130deg,#ffffff18,#ffffff05)";f.style.backdropFilter="blur(20px)"})}
+if(design.toLowerCase()==="minimal"){document.querySelectorAll(".face").forEach(f=>{f.style.background="#101214";f.style.borderColor="#5d6269";f.style.boxShadow="none"})}
+if(design.toLowerCase()==="metallic"){document.querySelectorAll(".face").forEach(f=>{f.style.background="linear-gradient(135deg,#34363a,#17191c 55%,#25272b)";f.style.borderColor="#aeb4bd"})}
+})();
 </script>
-
-</body>
-</html>
+</body></html>
