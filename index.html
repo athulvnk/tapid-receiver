@@ -75,6 +75,109 @@ button,a{font:inherit}
 .card.reveal[data-animation="Vault"]{animation-name:vault}
 @media(min-height:850px){.card,.face{min-height:365px}.name{margin-top:40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* V6.1 — Obsidian / Champagne premium finish */
+:root{
+  --accent:#d7bd8b;
+  --accent-soft:rgba(215,189,139,.14);
+  --bg:#07080b;
+  --panel:#111318;
+}
+html,body{background:#07080b}
+.shell{
+  background:
+    radial-gradient(ellipse at 50% -8%,rgba(120,104,77,.16),transparent 42%),
+    radial-gradient(ellipse at 50% 55%,#0c0e13 0%,#07080b 72%);
+  width:min(100%,560px);
+  padding-left:clamp(20px,5vw,30px);
+  padding-right:clamp(20px,5vw,30px);
+}
+.topline{color:#777a80;font-size:9px;letter-spacing:.22em}
+.brand{font-size:29px;font-weight:650;letter-spacing:-.07em;margin-top:35px}
+.brand span,.brandline span{color:#d7bd8b}
+.eyebrow{color:#d7bd8b;font-size:9px;letter-spacing:.24em;margin-top:38px}
+.headline{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,8vw,43px);font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.subhead{color:#898b91;font-size:13px;letter-spacing:.01em}
+.stage{height:84px;margin:22px auto 10px}
+.orbit{width:76px;height:76px;border-color:#d7bd8b38}
+.orbit:before{border-color:#d7bd8b30}
+.orbit:after{background:#d7bd8b;box-shadow:0 0 13px #d7bd8b}
+.pulse{border-color:#d7bd8b}
+.core{
+  width:49px;height:49px;background:linear-gradient(145deg,#242321,#0e0f12);
+  border:1px solid #d7bd8b75;color:#e2c99a;
+  box-shadow:0 0 36px #d7bd8b12;font-family:"Cormorant Garamond",Georgia,serif;
+}
+.status{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:500;letter-spacing:0}
+.hint{color:#777a80;font-size:11px;letter-spacing:.025em}
+.card-wrap{margin-top:24px}
+.card{border-radius:22px}
+.face{
+  border-radius:22px;
+  padding:clamp(25px,6vw,34px);
+  border:1px solid #bca77b5c;
+  background:
+    radial-gradient(ellipse at 95% 0%,#b69a6520,transparent 38%),
+    linear-gradient(145deg,#202126 0%,#15161b 43%,#0e1015 100%);
+  box-shadow:0 28px 85px #000b, inset 0 1px #ffffff12, inset 0 -1px #d7bd8b0b;
+}
+.face:before{
+  width:300px;height:300px;right:-165px;top:-160px;
+  border-color:#d7bd8b12;
+  box-shadow:0 0 0 38px #d7bd8b08,0 0 0 76px #d7bd8b04;
+}
+.back{background:
+  radial-gradient(ellipse at 100% 0%,#b69a6518,transparent 42%),
+  linear-gradient(145deg,#1b1c21,#0d0f13 80%)}
+.brandline{font-size:10px;letter-spacing:.19em;color:#d4d0c7;font-weight:600}
+.face-tag{font-size:8px;letter-spacing:.23em;color:#777a80;margin-top:8px}
+.avatar{
+  width:58px;height:58px;right:clamp(24px,6vw,34px);top:clamp(24px,6vw,34px);
+  border:1px solid #d7bd8b9c;
+  background:linear-gradient(145deg,#3a3327,#171719);
+  color:#e0c795;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;
+  box-shadow:0 5px 22px #0007,inset 0 1px #ffffff18;
+}
+.name{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(38px,9vw,48px);font-weight:600;letter-spacing:-.025em;
+  line-height:.98;margin-top:43px;color:#f2eee6;
+}
+.role{font-size:14px;color:#d7bd8b;letter-spacing:.015em;margin-top:12px}
+.company{font-size:13px;color:#a5a29b;margin-top:6px}
+.details{gap:13px;margin-top:26px;padding-top:19px;border-top:1px solid #d7bd8b25}
+.detail{font-size:13px;color:#dedbd4;letter-spacing:.01em}
+.detail a{border-bottom-color:#d7bd8b42}
+.back-title{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:31px;font-weight:500;letter-spacing:-.015em;color:#f0ece4;margin-top:30px;
+}
+.about{font-size:13px;line-height:1.7;color:#aaa79f}
+.back-grid{gap:16px;margin-top:25px}
+.back-item{padding-top:11px;border-top:1px solid #d7bd8b20}
+.back-item small{color:#d7bd8b;font-size:8px;letter-spacing:.22em}
+.back-item div{font-size:13px;color:#e0ddd6}
+.swipe-note{color:#77746d;font-size:8px;letter-spacing:.2em;bottom:18px}
+.actions{gap:12px;margin-top:18px}
+.action{
+  border-radius:12px;padding:16px 13px;font-size:10px;letter-spacing:.14em;
+  border:1px solid #d7bd8b35;background:linear-gradient(145deg,#1b1d22,#121419);
+  color:#e5e0d5;box-shadow:inset 0 1px #ffffff0b;
+}
+.action.primary{
+  color:#17140f;border:1px solid #ead5ad;
+  background:linear-gradient(135deg,#ead7b2 0%,#c5a875 55%,#ad8e5d 100%);
+  box-shadow:0 9px 28px #c5a87520,inset 0 1px #fff8;
+}
+.action:active{transform:translateY(1px) scale(.99)}
+.footer{color:#65666a;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding-top:25px}
+.toast{color:#d7bd8b}
+@media(max-width:390px){
+ .face{padding:23px}
+ .name{margin-top:39px}
+ .details{margin-top:22px}
+}
+
 </style>
 </head>
 <body>
@@ -121,9 +224,9 @@ button,a{font:inherit}
 const p=new URLSearchParams(location.search);
 const get=k=>(p.get(k)||"").trim();
 const data={name:get("name"),occupation:get("occupation"),company:get("company"),phone:get("phone"),email:get("email"),website:get("website"),description:get("description"),address:get("address"),instagram:get("instagram"),linkedin:get("linkedin"),x_account:get("x_account")};
-const font=get("tapid_font")||"Modern",design=get("tapid_design")||"Classic",style=(get("tapid_style")||"midnight").toLowerCase(),animation=get("tapid_animation")||"Default";
+const font=get("tapid_font")||"Cormorant Garamond",design=get("tapid_design")||"Classic",style=(get("tapid_style")||"midnight").toLowerCase(),animation=get("tapid_animation")||"Default";
 const $=id=>document.getElementById(id);
-const accentByStyle={midnight:"#aeb8ff",emerald:"#70d9b1",rose:"#f09abb",gold:"#e7c47c"};
+const accentByStyle={midnight:"#d7bd8b",emerald:"#83c9aa",rose:"#d99ab0",gold:"#d7bd8b"};
 const accent=accentByStyle[style]||accentByStyle.midnight;
 document.documentElement.style.setProperty("--accent",accent);
 const fontMap={"Modern":"Inter,system-ui,sans-serif","Bodoni Moda":"'Bodoni Moda',serif","Cormorant Garamond":"'Cormorant Garamond',serif","Playfair Display":"'Playfair Display',serif","Cinzel":"'Cinzel',serif","Prata":"'Prata',serif","DM Serif Display":"'DM Serif Display',serif","Marcellus":"'Marcellus',serif","Lora":"'Lora',serif","Italiana":"'Italiana',serif","Libre Baskerville":"'Libre Baskerville',serif","Allura":"'Alex Brush',cursive","Alex Brush":"'Alex Brush',cursive","Great Vibes":"'Alex Brush',cursive"};
