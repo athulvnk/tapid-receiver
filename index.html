@@ -178,18 +178,99 @@ html,body{background:#07080b}
  .details{margin-top:22px}
 }
 
+
+/* V6.2 — focused receiver composition */
+html,body{min-height:100%;background:#07080b}
+body{min-height:100svh}
+.receiver-shell{
+  width:min(100%,560px);
+  min-height:100svh;
+  justify-content:flex-start;
+  padding:calc(env(safe-area-inset-top) + 22px) clamp(20px,5vw,30px) calc(env(safe-area-inset-bottom) + 20px);
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(174,143,91,.13),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,#101116 0%,#07080b 62%);
+}
+.topline{font-size:8px;letter-spacing:.19em;color:#858078}
+.receiver-intro{margin-top:clamp(26px,7vh,58px)}
+.eyebrow{margin-top:0;font-size:8px;letter-spacing:.25em;color:#d7bd8b}
+.headline{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(29px,8vw,39px);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin-top:12px}
+.subhead{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;color:#92908a;margin-top:5px}
+.card-wrap{
+  position:relative;
+  margin:clamp(28px,6vh,48px) 0 0;
+  perspective:1600px;
+  isolation:isolate;
+}
+.card-wrap:before,.card-wrap:after{
+  content:"";position:absolute;z-index:-1;left:50%;top:50%;
+  width:calc(100% + 34px);aspect-ratio:1.42;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  border:1px solid #d7bd8b18;border-radius:32px;
+  box-shadow:0 0 0 12px #d7bd8b05,0 0 50px #d7bd8b0a;
+  animation:halo-drift 8s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.card-wrap:after{
+  width:calc(100% + 58px);transform:translate(-50%,-50%) rotate(8deg);
+  border-color:#d7bd8b0c;animation-duration:11s;animation-direction:alternate-reverse;
+}
+@keyframes halo-drift{from{translate:0 -5px;opacity:.45}to{translate:0 5px;opacity:1}}
+.card{min-height:clamp(390px,57vh,480px);border-radius:22px}
+.face{min-height:clamp(390px,57vh,480px);padding:clamp(25px,6vw,36px)}
+.front{
+  background:
+    radial-gradient(ellipse at 100% 0%,#c5a87525,transparent 42%),
+    radial-gradient(ellipse at 0% 100%,#ffffff08,transparent 38%),
+    linear-gradient(145deg,#24252a 0%,#17181d 45%,#0d0f13 100%);
+}
+.face:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 18%,#ffffff08 34%,transparent 48%);
+  transform:translateX(-130%);animation:card-sheen 7s ease-in-out infinite;
+}
+@keyframes card-sheen{0%,65%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.name{font-size:clamp(43px,11vw,56px);margin-top:clamp(48px,9vh,76px);max-width:82%}
+.avatar{width:64px;height:64px;right:clamp(25px,6vw,36px);top:clamp(25px,6vw,36px);font-size:24px}
+.role{font-size:15px;margin-top:13px}
+.company{font-size:14px;margin-top:7px}
+.details{gap:15px;margin-top:clamp(27px,5vh,42px);padding-top:20px;border-top:1px solid #d7bd8b35}
+.detail{font-size:14px;line-height:1.4}
+.swipe-note{bottom:20px;font-size:8px;letter-spacing:.2em;color:#a49a85}
+.swipe-arrow{display:inline-block;color:#d7bd8b;font-size:13px;margin-right:7px;vertical-align:-1px;animation:arrow-nudge 1.8s ease-in-out infinite}
+@keyframes arrow-nudge{0%,100%{transform:translateX(-3px);opacity:.6}50%{transform:translateX(3px);opacity:1}}
+.back-title{font-size:clamp(30px,8vw,38px);margin-top:clamp(28px,6vh,48px)}
+.about{font-size:14px;line-height:1.7}
+.back-grid{gap:17px;margin-top:26px}
+.back-item small{font-size:8px;letter-spacing:.22em}
+.back-item div{font-size:14px}
+.actions{gap:12px;margin-top:18px}
+.action{min-height:58px;border-radius:13px;font-size:11px;letter-spacing:.13em}
+.action:first-child{flex:.82;background:linear-gradient(145deg,#222329,#14151a);border-color:#d7bd8b48;color:#e9e3d8}
+.action.primary{flex:1.18;background:linear-gradient(135deg,#ead8b6 0%,#c8aa78 55%,#a98a58 100%);color:#17140f;border:1px solid #ead7b1}
+.toast{margin-top:10px;color:#d7bd8b;font-size:11px}
+.footer{margin-top:auto;padding-top:22px;color:#6e6a61;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+@media(max-height:760px){
+ .receiver-intro{margin-top:22px}
+ .card-wrap{margin-top:22px}
+ .card,.face{min-height:370px}
+ .name{margin-top:42px}
+ .details{margin-top:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .card-wrap:before,.card-wrap:after,.face:after,.swipe-arrow{animation:none!important}
+}
+
 </style>
 </head>
 <body>
-<main class="shell" id="app">
-  <div class="topline"><span>PRIVATE DIGITAL IDENTITY</span><span>RECEIVED VIA NFC</span></div>
-  <div class="brand">TapID<span>.</span></div>
-  <div class="eyebrow">A NEW CONNECTION</div>
-  <h1 class="headline" id="headline">A little closer.</h1>
-  <div class="subhead" id="subhead">Your shared identity is ready to explore.</div>
-  <div class="stage" aria-hidden="true"><div class="orbit"></div><div class="pulse"></div><div class="pulse"></div><div class="core" id="core">T</div></div>
-  <div class="status" id="status">Identity received.</div>
-  <div class="hint" id="hint">Swipe the card to explore both sides.</div>
+<main class="shell receiver-shell" id="app">
+  <div class="topline"><span>TAPID · DIGITAL IDENTITY</span><span>RECEIVED VIA NFC</span></div>
+  <div class="receiver-intro">
+    <div class="eyebrow">A PRIVATE INTRODUCTION</div>
+    <h1 class="headline" id="headline">Identity received.</h1>
+    <div class="subhead" id="subhead">A closer look at the person behind the tap.</div>
+  </div>
   <div class="card-wrap" id="cardWrap">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Digital identity card. Swipe or press Enter to flip." data-animation="Default">
       <section class="face front" id="front">
@@ -200,23 +281,24 @@ html,body{background:#07080b}
         <div class="role" id="occupation"></div>
         <div class="company" id="company"></div>
         <div class="details" id="frontDetails"></div>
-        <div class="swipe-note">SWIPE · FRONT / BACK</div>
+        <div class="swipe-note"><span class="swipe-arrow">↔</span> SWIPE TO EXPLORE THE BACK</div>
       </section>
       <section class="face back" id="back">
         <div class="brandline">TapID<span>.</span> &nbsp; IDENTITY DETAILS</div>
+        <div class="face-tag">A LITTLE MORE ABOUT ME</div>
         <h2 class="back-title">Beyond the introduction.</h2>
         <div class="about" id="about"></div>
         <div class="back-grid" id="backDetails"></div>
-        <div class="swipe-note">SWIPE TO RETURN · FRONT / BACK</div>
+        <div class="swipe-note"><span class="swipe-arrow">↔</span> SWIPE TO RETURN TO FRONT</div>
       </section>
     </div>
   </div>
   <div class="actions">
-    <button class="action" id="flipBtn" type="button">Explore back</button>
+    <button class="action" id="flipBtn" type="button">OK</button>
     <button class="action primary" id="saveBtn" type="button">Save contact</button>
   </div>
   <div class="toast" id="toast" aria-live="polite"></div>
-  <div class="footer">A considered introduction. Powered by TapID.</div>
+  <div class="footer">A considered introduction · Powered by TapID</div>
 </main>
 <script>
 (()=>{
@@ -259,14 +341,17 @@ function socialUrl(key,value){if(!value)return"";if(/^https?:\/\//i.test(value))
 if(!data.description)$("about").textContent="A digital identity, shared in one simple tap.";
 $("card").dataset.animation=animation;
 const card=$("card"),wrap=$("cardWrap");let flipped=false,startX=0,startY=0,lastX=0,lastY=0,tracking=false,gestureAxis="";
-function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped);$("flipBtn").textContent=flipped?"Back to front":"Explore back";$("hint").textContent=flipped?"Swipe to return to the front.":"Swipe the card to explore both sides."}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped);$("flipBtn").textContent=flipped?"OK":"OK";$("hint").textContent=flipped?"Swipe to return to the front.":"Swipe the card to explore both sides."}
 function begin(e){if(e.target.closest("button,a"))return;const pt=e.touches?e.touches[0]:e;startX=lastX=pt.clientX;startY=lastY=pt.clientY;tracking=true;gestureAxis=""}
 function move(e){if(!tracking)return;const pt=e.touches?e.touches[0]:e;lastX=pt.clientX;lastY=pt.clientY;const dx=lastX-startX,dy=lastY-startY;if(!gestureAxis&&Math.max(Math.abs(dx),Math.abs(dy))>9)gestureAxis=Math.abs(dx)>Math.abs(dy)?"x":"y";if(gestureAxis==="y"&&e.cancelable)e.preventDefault()}
 function end(){if(!tracking)return;tracking=false;const dx=lastX-startX,dy=lastY-startY;if(gestureAxis==="x"&&Math.abs(dx)>38)flip();else if(gestureAxis==="y"&&Math.abs(dy)>42)flip()}
 wrap.addEventListener("touchstart",begin,{passive:true});wrap.addEventListener("touchmove",move,{passive:false});wrap.addEventListener("touchend",end,{passive:true});wrap.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")begin(e)});wrap.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()});
 card.addEventListener("click",e=>{if(e.target.closest("a"))return;flip()});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
-$("flipBtn").addEventListener("click",flip);
+$("flipBtn").addEventListener("click",()=>{
+ if(flipped){flip();$("toast").textContent="You're viewing the front of the card.";}
+ else{$("toast").textContent="You're all set. Save the contact whenever you're ready.";}
+});
 $("saveBtn").addEventListener("click",()=>{
  const esc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
  const lines=["BEGIN:VCARD","VERSION:3.0","FN:"+esc(data.name),"N:"+esc(data.name)];
@@ -283,10 +368,10 @@ $("saveBtn").addEventListener("click",()=>{
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(data.name||"TapID-contact").replace(/[^a-z0-9_-]+/gi,"_")+".vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
  $("toast").textContent="Contact card downloaded. Open the .vcf file to add it to Contacts.";
 });
-const head=get("name")?"A little closer.":"Your identity, connected.";
+const head=get("name")?"A new connection.":"Your identity, connected.";
 $("headline").textContent=head;
-$("status").textContent=get("name")?"Identity received.":"TapID receiver preview";
-$("subhead").textContent=get("name")?"Explore the card and save the contact.":"This link has no profile details yet.";
+
+$("subhead").textContent=get("name")?"Swipe the card to discover more.":"This link has no profile details yet.";
 // Subtle entry animation, selected motion is applied to the card.
 requestAnimationFrame(()=>{card.classList.add("reveal");setTimeout(()=>card.classList.remove("reveal"),1100)});
 if(design.toLowerCase()==="glass"){document.querySelectorAll(".face").forEach(f=>{f.style.background="linear-gradient(130deg,#ffffff18,#ffffff05)";f.style.backdropFilter="blur(20px)"})}
