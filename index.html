@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08090b">
 <title>TapID · Digital Identity</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=DM+Serif+Display&family=Italiana&family=Lora:wght@400;500;600&family=Marcellus&family=Playfair+Display:wght@400;500;600&family=Prata&family=Libre+Baskerville:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@400;700&family=Allura&family=Baskervville:wght@400;700&family=Great+Vibes&family=Josefin+Sans:wght@400;500;600&family=Lobster&family=Playfair+Display:wght@400;500;600&display=swap');
 :root{--accent:#aeb8ff;--accent-soft:rgba(174,184,255,.15);--bg:#08090b;--panel:#111316;--muted:#92969d;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:#f6f7f8;font-family:var(--font)}
@@ -67,6 +67,7 @@ button,a{font:inherit}
 @keyframes aurora{0%{opacity:0;transform:translateY(20px);filter:hue-rotate(0)}55%{opacity:1;filter:hue-rotate(25deg)}100%{transform:none;filter:none}}
 @keyframes vault{0%{opacity:0;transform:perspective(900px) rotateX(16deg) scale(.94)}100%{opacity:1;transform:none}}
 .card.reveal{animation:rise .9s cubic-bezier(.2,.75,.2,1) both}
+.card.reveal[data-animation="Ascent"]{animation-name:rise}
 .card.reveal[data-animation="Prism"]{animation-name:prism}
 .card.reveal[data-animation="Orbit"]{animation-name:orbitReveal}
 .card.reveal[data-animation="Eclipse"]{animation-name:eclipse}
@@ -275,7 +276,7 @@ body{min-height:100svh}
     <div class="card" id="card" tabindex="0" role="button" aria-label="Digital identity card. Swipe or press Enter to flip." data-animation="Default">
       <section class="face front" id="front">
         <div class="brandline">TapID<span>.</span> &nbsp; DIGITAL IDENTITY</div>
-        <div class="face-tag">PERSONAL CONTACT CARD</div>
+        <div class="face-tag">PERSONAL CONTACT CARD · YOUR STYLE, SHARED</div>
         <div class="avatar" id="avatar">A</div>
         <div class="name" id="name">Your name</div>
         <div class="role" id="occupation"></div>
@@ -306,12 +307,12 @@ body{min-height:100svh}
 const p=new URLSearchParams(location.search);
 const get=k=>(p.get(k)||"").trim();
 const data={name:get("name"),occupation:get("occupation"),company:get("company"),phone:get("phone"),email:get("email"),website:get("website"),description:get("description"),address:get("address"),instagram:get("instagram"),linkedin:get("linkedin"),x_account:get("x_account")};
-const font=get("tapid_font")||"Cormorant Garamond",design=get("tapid_design")||"Classic",style=(get("tapid_style")||"midnight").toLowerCase(),animation=get("tapid_animation")||"Default";
+const font=get("tapid_font")||"Modern",design=get("tapid_design")||"Classic",style=(get("tapid_style")||"midnight").toLowerCase(),animation=get("tapid_animation")||"Default";
 const $=id=>document.getElementById(id);
 const accentByStyle={midnight:"#d7bd8b",emerald:"#83c9aa",rose:"#d99ab0",gold:"#d7bd8b"};
 const accent=accentByStyle[style]||accentByStyle.midnight;
 document.documentElement.style.setProperty("--accent",accent);
-const fontMap={"Modern":"Inter,system-ui,sans-serif","Bodoni Moda":"'Bodoni Moda',serif","Cormorant Garamond":"'Cormorant Garamond',serif","Playfair Display":"'Playfair Display',serif","Cinzel":"'Cinzel',serif","Prata":"'Prata',serif","DM Serif Display":"'DM Serif Display',serif","Marcellus":"'Marcellus',serif","Lora":"'Lora',serif","Italiana":"'Italiana',serif","Libre Baskerville":"'Libre Baskerville',serif","Allura":"'Alex Brush',cursive","Alex Brush":"'Alex Brush',cursive","Great Vibes":"'Alex Brush',cursive"};
+const fontMap={"Modern":"Inter,system-ui,sans-serif","Allura":"'Allura',cursive","Great Vibes":"'Great Vibes',cursive","Alex Brush":"'Alex Brush',cursive","Playfair Display":"'Playfair Display',serif","Josefin Sans":"'Josefin Sans',sans-serif","Amatic SC":"'Amatic SC',cursive","Lobster":"'Lobster',cursive","Baskerville":"'Baskervville',serif","Tangerine":"'Great Vibes',cursive"};
 document.documentElement.style.setProperty("--font",fontMap[font]||fontMap.Modern);
 const name=data.name||"TapID user";
 $("name").textContent=name;
@@ -374,9 +375,33 @@ $("headline").textContent=head;
 $("subhead").textContent=get("name")?"Swipe the card to discover more.":"This link has no profile details yet.";
 // Subtle entry animation, selected motion is applied to the card.
 requestAnimationFrame(()=>{card.classList.add("reveal");setTimeout(()=>card.classList.remove("reveal"),1100)});
-if(design.toLowerCase()==="glass"){document.querySelectorAll(".face").forEach(f=>{f.style.background="linear-gradient(130deg,#ffffff18,#ffffff05)";f.style.backdropFilter="blur(20px)"})}
-if(design.toLowerCase()==="minimal"){document.querySelectorAll(".face").forEach(f=>{f.style.background="#101214";f.style.borderColor="#5d6269";f.style.boxShadow="none"})}
-if(design.toLowerCase()==="metallic"){document.querySelectorAll(".face").forEach(f=>{f.style.background="linear-gradient(135deg,#34363a,#17191c 55%,#25272b)";f.style.borderColor="#aeb4bd"})}
+const faces=[...document.querySelectorAll(".face")];
+const stylePalettes={
+ midnight:{accent:"#d7bd8b",edge:"#bca77b5c",glow:"#b69a6520"},
+ emerald:{accent:"#83c9aa",edge:"#83c9aa70",glow:"#83c9aa20"},
+ rose:{accent:"#d99ab0",edge:"#d99ab070",glow:"#d99ab020"},
+ gold:{accent:"#d7bd8b",edge:"#d7bd8b70",glow:"#d7bd8b22"}
+};
+const palette=stylePalettes[style]||stylePalettes.midnight;
+document.documentElement.style.setProperty("--accent",palette.accent);
+faces.forEach(f=>{
+ f.style.borderColor=palette.edge;
+ if(design==="Glass"){
+  f.style.background=`linear-gradient(135deg,${palette.glow},#ffffff08 55%,#0b0c10)`;
+  f.style.backdropFilter="blur(22px)";
+ }else if(design==="Minimal"){
+  f.style.background="linear-gradient(145deg,#101114,#090a0d)";
+  f.style.borderColor=palette.edge;
+  f.style.boxShadow="none";
+ }else if(design==="Metallic"){
+  f.style.background=`radial-gradient(ellipse at 100% 0%,${palette.glow},transparent 42%),linear-gradient(135deg,#414247,#17191d 55%,#292b30)`;
+  f.style.borderColor=palette.edge;
+ }else{
+  f.style.background=`radial-gradient(ellipse at 100% 0%,${palette.glow},transparent 42%),linear-gradient(145deg,#24252a,#17181d 48%,#0d0f13)`;
+ }
+});
+const animationAliases={Ascent:"Default",Prism:"Prism",Orbit:"Orbit",Eclipse:"Eclipse",Focus:"Focus",Aurora:"Aurora",Vault:"Vault"};
+card.dataset.animation=animationAliases[animation]||"Default";
 })();
 </script>
 </body></html>
