@@ -369,6 +369,12 @@ body{min-height:100svh}
  .actions{margin-top:10px}
 }
 
+/* TapID typography fix: make the selected font apply to every visible text element. */
+:root, html, body, body * {
+  font-family: var(--font) !important;
+}
+/* Preserve icon glyphs and browser controls while keeping all card text consistent. */
+button, input, select, textarea { font-family: var(--font) !important; }
 </style>
 </head>
 <body>
@@ -421,6 +427,15 @@ const accent=accentByStyle[style]||accentByStyle.midnight;
 document.documentElement.style.setProperty("--accent",accent);
 const fontMap={"Modern":"Inter,system-ui,sans-serif","Bodoni Moda":"'Bodoni Moda',serif","Cormorant Garamond":"'Cormorant Garamond',serif","Playfair Display":"'Playfair Display',serif","Cinzel":"'Cinzel',serif","Prata":"'Prata',serif","DM Serif Display":"'DM Serif Display',serif","Marcellus":"'Marcellus',serif","Lora":"'Lora',serif","Italiana":"'Italiana',serif","Libre Baskerville":"'Libre Baskerville',serif","Allura":"'Alex Brush',cursive","Alex Brush":"'Alex Brush',cursive","Great Vibes":"'Alex Brush',cursive"};
 document.documentElement.style.setProperty("--font",fontMap[font]||fontMap.Modern);
+// Apply the selected typeface directly so component-level CSS cannot override it.
+const selectedFont=fontMap[font]||fontMap.Modern;
+function applySelectedFont(){
+  document.documentElement.style.setProperty("--font",selectedFont);
+  const fontTargets="html,body,.shell,.topline,.brand,.brandline,.face-tag,.eyebrow,.headline,.subhead,.name,.role,.company,.detail,.back-title,.about,.back-item,.back-item small,.swipe-note,.action,.footer";
+  document.querySelectorAll(fontTargets).forEach(el=>el.style.setProperty("font-family",selectedFont,"important"));
+}
+applySelectedFont();
+
 const name=data.name||"TapID user";
 $("name").textContent=name;
 $("occupation").textContent=data.occupation;
@@ -447,6 +462,7 @@ function socialUrl(key,value){if(!value)return"";if(/^https?:\/\//i.test(value))
  wrap.append(small,val);$("backDetails").append(wrap);
 });
 if(!data.description)$("about").textContent="A digital identity, shared in one simple tap.";
+applySelectedFont();
 $("card").dataset.animation=animation;
 const card=$("card"),wrap=$("cardWrap");let flipped=false,startX=0,startY=0,lastX=0,lastY=0,tracking=false,gestureAxis="";
 function flip(){
