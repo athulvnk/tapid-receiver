@@ -369,8 +369,14 @@ body{min-height:100svh}
  .actions{margin-top:10px}
 }
 
+/* TapID typography fix: make the selected font apply to every visible text element. */
+:root, html, body, body * {
+  font-family: var(--font) !important;
+}
+/* Preserve icon glyphs and browser controls while keeping all card text consistent. */
+button, input, select, textarea { font-family: var(--font) !important; }
 </style>
-<!-- TapID design refresh: distinct Glass, Minimal, Metallic and Classic modes -->\n</head>
+</head>
 <body>
 <main class="shell receiver-shell" id="app">
   <div class="topline"><span>TAPID · DIGITAL IDENTITY</span><span>RECEIVED VIA NFC</span></div>
@@ -421,6 +427,15 @@ const accent=accentByStyle[style]||accentByStyle.midnight;
 document.documentElement.style.setProperty("--accent",accent);
 const fontMap={"Modern":"Inter,system-ui,sans-serif","Bodoni Moda":"'Bodoni Moda',serif","Cormorant Garamond":"'Cormorant Garamond',serif","Playfair Display":"'Playfair Display',serif","Cinzel":"'Cinzel',serif","Prata":"'Prata',serif","DM Serif Display":"'DM Serif Display',serif","Marcellus":"'Marcellus',serif","Lora":"'Lora',serif","Italiana":"'Italiana',serif","Libre Baskerville":"'Libre Baskerville',serif","Allura":"'Alex Brush',cursive","Alex Brush":"'Alex Brush',cursive","Great Vibes":"'Alex Brush',cursive"};
 document.documentElement.style.setProperty("--font",fontMap[font]||fontMap.Modern);
+// Apply the selected typeface directly so component-level CSS cannot override it.
+const selectedFont=fontMap[font]||fontMap.Modern;
+function applySelectedFont(){
+  document.documentElement.style.setProperty("--font",selectedFont);
+  const fontTargets="html,body,.shell,.topline,.brand,.brandline,.face-tag,.eyebrow,.headline,.subhead,.name,.role,.company,.detail,.back-title,.about,.back-item,.back-item small,.swipe-note,.action,.footer";
+  document.querySelectorAll(fontTargets).forEach(el=>el.style.setProperty("font-family",selectedFont,"important"));
+}
+applySelectedFont();
+
 const name=data.name||"TapID user";
 $("name").textContent=name;
 $("occupation").textContent=data.occupation;
@@ -447,6 +462,7 @@ function socialUrl(key,value){if(!value)return"";if(/^https?:\/\//i.test(value))
  wrap.append(small,val);$("backDetails").append(wrap);
 });
 if(!data.description)$("about").textContent="A digital identity, shared in one simple tap.";
+applySelectedFont();
 $("card").dataset.animation=animation;
 const card=$("card"),wrap=$("cardWrap");let flipped=false,startX=0,startY=0,lastX=0,lastY=0,tracking=false,gestureAxis="";
 function flip(){
@@ -503,37 +519,51 @@ $("subhead").textContent=get("name")?"Swipe the card to discover more.":"This li
 // Subtle entry animation, selected motion is applied to the card.
 requestAnimationFrame(()=>{card.classList.add("reveal");setTimeout(()=>card.classList.remove("reveal"),1100)});
 const designMode=design.trim().toLowerCase();
-const designStyle=document.createElement("style");
-designStyle.id="tapid-design-overrides";
-designStyle.textContent=`
-/* TapID receiver design modes */
-#card[data-design="glass"] .face{
-  background:linear-gradient(135deg,rgba(235,242,255,.25),rgba(160,178,205,.09) 48%,rgba(255,255,255,.035)) !important;
-  border:1px solid rgba(225,235,255,.58) !important;
-  box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.32) !important;
-  backdrop-filter:blur(28px) saturate(155%) !important;
-  -webkit-backdrop-filter:blur(28px) saturate(155%) !important;
+const cardFaces=card.querySelectorAll(".face");
+card.dataset.design=designMode;
+const setImportant=(el,prop,value)=>el.style.setProperty(prop,value,"important");
+cardFaces.forEach(face=>{
+  ["background","background-image","border","border-radius","box-shadow","backdrop-filter","-webkit-backdrop-filter","filter"].forEach(prop=>face.style.removeProperty(prop));
+});
+if(designMode==="glass"){
+  cardFaces.forEach(face=>{
+    setImportant(face,"background","linear-gradient(135deg,rgba(220,235,255,.34),rgba(125,155,195,.18) 48%,rgba(255,255,255,.07))");
+    setImportant(face,"border","1.5px solid rgba(225,238,255,.78)");
+    setImportant(face,"border-radius","30px");
+    setImportant(face,"box-shadow","0 28px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(220,235,255,.2)");
+    setImportant(face,"backdrop-filter","blur(32px) saturate(180%)");
+    setImportant(face,"-webkit-backdrop-filter","blur(32px) saturate(180%)");
+  });
+  card.querySelectorAll(".avatar").forEach(el=>{
+    setImportant(el,"background","rgba(225,238,255,.16)");
+    setImportant(el,"border","1px solid rgba(235,245,255,.85)");
+  });
+}else if(designMode==="minimal"){
+  cardFaces.forEach(face=>{
+    setImportant(face,"background","#08090b");
+    setImportant(face,"border","1px solid #777d86");
+    setImportant(face,"border-radius","8px");
+    setImportant(face,"box-shadow","none");
+    setImportant(face,"backdrop-filter","none");
+    setImportant(face,"-webkit-backdrop-filter","none");
+    face.querySelectorAll(".face-tag,.swipe-note").forEach(el=>setImportant(el,"letter-spacing",".12em"));
+  });
+}else if(designMode==="metallic"){
+  cardFaces.forEach(face=>{
+    setImportant(face,"background","linear-gradient(118deg,#aeb4bc 0%,#555d67 13%,#252b33 34%,#10151b 52%,#737d89 77%,#252b33 100%)");
+    setImportant(face,"border","2px solid #cbd2dc");
+    setImportant(face,"border-radius","18px");
+    setImportant(face,"box-shadow","0 28px 75px rgba(0,0,0,.68),inset 0 2px 0 rgba(255,255,255,.48),inset 0 -2px 0 rgba(190,200,215,.22)");
+    setImportant(face,"backdrop-filter","none");
+    setImportant(face,"-webkit-backdrop-filter","none");
+  });
+  card.querySelectorAll(".avatar").forEach(el=>{
+    setImportant(el,"border","1.5px solid #e2e7ee");
+    setImportant(el,"background","rgba(220,230,240,.13)");
+  });
+}else{
+  card.dataset.design="classic";
 }
-#card[data-design="glass"] .face:before{border-color:rgba(255,255,255,.2);box-shadow:0 0 0 34px rgba(255,255,255,.07),0 0 0 68px rgba(255,255,255,.045)}
-#card[data-design="minimal"] .face{
-  background:#090a0c !important;
-  border:1px solid #777b82 !important;
-  border-radius:13px !important;
-  box-shadow:none !important;
-}
-#card[data-design="minimal"] .face:before,
-#card[data-design="minimal"] .face:after{display:none !important}
-#card[data-design="minimal"] .avatar{border-radius:12px !important;background:#17191d !important}
-#card[data-design="metallic"] .face{
-  background:linear-gradient(125deg,#73777d 0%,#34383e 20%,#171a1f 48%,#555b63 76%,#20242a 100%) !important;
-  border:1px solid #c4c9d0 !important;
-  box-shadow:0 24px 65px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.42) !important;
-}
-#card[data-design="metallic"] .face:before{border-color:#ffffff30;box-shadow:0 0 0 34px #ffffff0c,0 0 0 68px #ffffff08}
-#card[data-design="metallic"] .avatar{border-color:#d9dee5 !important;color:#f0f2f5 !important;background:#ffffff12 !important}
-`;
-document.head.appendChild(designStyle);
-card.dataset.design=["glass","minimal","metallic"].includes(designMode)?designMode:"classic";
 })();
 </script>
 </body></html>
