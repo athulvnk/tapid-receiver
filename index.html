@@ -375,6 +375,48 @@ body{min-height:100svh}
 }
 /* Preserve icon glyphs and browser controls while keeping all card text consistent. */
 button, input, select, textarea { font-family: var(--font) !important; }
+
+/* V7 — refined premium entrance animations */
+@keyframes tapidSignature{
+  0%{opacity:0;transform:translate3d(0,34px,0) scale(.965);filter:blur(7px)}
+  62%{opacity:1;filter:blur(0);transform:translate3d(0,-3px,0) scale(1.006)}
+  100%{opacity:1;transform:none;filter:none}
+}
+@keyframes tapidFloat{
+  0%{opacity:0;transform:translate3d(0,46px,0) rotateX(9deg) scale(.97)}
+  70%{opacity:1;transform:translate3d(0,-5px,0) rotateX(-1deg) scale(1.005)}
+  100%{opacity:1;transform:none}
+}
+@keyframes tapidUnfold{
+  0%{opacity:0;transform:perspective(1100px) rotateY(-22deg) rotateX(7deg) translateX(-28px);filter:brightness(.65)}
+  68%{opacity:1;transform:perspective(1100px) rotateY(3deg) rotateX(-1deg) translateX(2px);filter:brightness(1.12)}
+  100%{opacity:1;transform:none;filter:none}
+}
+@keyframes tapidGlide{
+  0%{opacity:0;transform:translate3d(-58px,0,0) scale(.985);filter:blur(3px)}
+  72%{opacity:1;transform:translate3d(4px,0,0) scale(1.003);filter:blur(0)}
+  100%{opacity:1;transform:none}
+}
+@keyframes tapidLuxe{
+  0%{opacity:0;transform:scale(.94);filter:brightness(.45) blur(5px)}
+  48%{opacity:1;filter:brightness(1.28) blur(0)}
+  72%{transform:scale(1.012);filter:brightness(1.06)}
+  100%{opacity:1;transform:none;filter:none}
+}
+.card.reveal{animation:tapidSignature 1.25s cubic-bezier(.18,.78,.22,1) both;will-change:transform,opacity,filter}
+.card.reveal[data-animation="Default"],.card.reveal[data-animation="Signature"]{animation-name:tapidSignature}
+.card.reveal[data-animation="Prism"]{animation-name:tapidUnfold;animation-duration:1.35s}
+.card.reveal[data-animation="Orbit"]{animation-name:tapidGlide;animation-duration:1.2s}
+.card.reveal[data-animation="Eclipse"]{animation-name:tapidLuxe;animation-duration:1.35s}
+.card.reveal[data-animation="Focus"]{animation-name:focus;animation-duration:1.4s}
+.card.reveal[data-animation="Aurora"]{animation-name:aurora;animation-duration:1.5s}
+.card.reveal[data-animation="Vault"]{animation-name:tapidFloat;animation-duration:1.35s}
+.card.reveal[data-animation="Float"]{animation-name:tapidFloat;animation-duration:1.35s}
+.card.reveal[data-animation="Unfold"]{animation-name:tapidUnfold;animation-duration:1.35s}
+.card.reveal[data-animation="Glide"]{animation-name:tapidGlide;animation-duration:1.2s}
+.card.reveal[data-animation="Luxe"]{animation-name:tapidLuxe;animation-duration:1.35s}
+@media(prefers-reduced-motion:reduce){.card.reveal{animation:none!important;will-change:auto}}
+
 </style>
 </head>
 <body>
